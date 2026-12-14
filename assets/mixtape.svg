@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
+  <title id="title">Open Rewind</title>
+  <desc id="desc">A cassette plays and rewinds. Side A appears in light mode and side B in dark mode.</desc>
+  <style>
+    :root {
+      --paper: #f4f3ef;
+      --ink: #19191b;
+      --accent: #df2143;
+      --shell: #d7d7d2;
+      --edge: #737370;
+      --label: #faf9f3;
+    }
+    text { font-family: "Helvetica Neue", Arial, sans-serif; fill: var(--ink) }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-weight: 600; letter-spacing: 1px }
+    .side-b { display: none }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #131316;
+        --ink: #fafafc;
+        --accent: #ff4d5a;
+        --shell: #38383d;
+        --edge: #111114;
+        --label: #252528;
+      }
+      .side-a { display: none }
+      .side-b { display: inline }
+    }
+
+    /* Both reels rewind during the last two seconds of each loop. */
+    @keyframes turn {
+      0% { transform: rotate(0) }
+      83.333% { transform: rotate(-720deg) }
+      100% { transform: rotate(0) }
+    }
+    @keyframes scan {
+      0%, 100% { transform: translateX(0) }
+      83.333% { transform: translateX(500px) }
+    }
+    @keyframes play { 0% { opacity: 1 } 83.333% { opacity: 0 } }
+    @keyframes showRewind { 0% { opacity: 0 } 83.333% { opacity: 1 } }
+    @keyframes pulse { to { transform: scaleY(.58) } }
+    @keyframes draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+    @keyframes appear { from { opacity: 0 } to { opacity: 1 } }
+    .head { transform: translateX(210px) }
+    .rewind { opacity: 0 }
+    @media (prefers-reduced-motion: no-preference) {
+      .brand { animation: draw 1.2s ease-out }
+      .name { animation: appear .75s .4s both }
+      .hub { animation: turn 12s linear infinite }
+      .head { animation: scan 12s linear infinite }
+      .play { animation: play 12s step-end infinite }
+      .rewind { animation: showRewind 12s step-end infinite }
+      .beat { animation: pulse .48s ease-in-out alternate infinite }
+      .offbeat { animation: pulse .36s -.2s ease-in-out alternate infinite }
+    }
+  </style>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="var(--ink)" opacity=".18"/>
+    </pattern>
+    <linearGradient id="bevel" x2=".2" y2="1">
+      <stop stop-color="#fff" stop-opacity=".84"/>
+      <stop offset=".08" stop-color="#fff" stop-opacity=".1"/>
+      <stop offset=".88" stop-color="#000" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".47"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2=".54">
+      <stop stop-color="#fff" stop-opacity=".48"/>
+      <stop offset=".34" stop-color="#fff" stop-opacity=".03"/>
+      <stop offset=".35" stop-color="#fff" stop-opacity=".19"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".04"/>
+      <stop offset=".76" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".17"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".7" y2="1">
+      <stop stop-color="#727277"/>
+      <stop offset=".26" stop-color="#fcfcfb"/>
+      <stop offset=".6" stop-color="#9b9ba0"/>
+      <stop offset="1" stop-color="#46464a"/>
+    </linearGradient>
+    <radialGradient id="spool">
+      <stop stop-color="#121214"/>
+      <stop offset=".72" stop-color="#2e2928"/>
+      <stop offset=".97" stop-color="#161618"/>
+      <stop offset="1" stop-color="#060607"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-40%" width="160%" height="200%">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <pattern id="grooves" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M1 0v5" stroke="#000" stroke-opacity=".36" stroke-width="2"/>
+      <path d="M3 0v5" stroke="#fff" stroke-opacity=".45"/>
+    </pattern>
+    <g id="screw">
+      <circle r="10" fill="#000" opacity=".55" stroke="#fff" stroke-width="1.5"/>
+      <circle r="7" fill="url(#metal)"/>
+      <path d="M-4 0h8M0-4v8" stroke="#28272a" stroke-width="2.4"/>
+    </g>
+    <g id="tooth">
+      <path d="M-4-29h8v9h-8z" fill="#eeede6"/>
+      <circle cy="-36" r="3.5" fill="#272729"/>
+    </g>
+    <g id="reel">
+      <circle r="50" fill="#101012" stroke="#717174" stroke-width="2"/>
+      <circle r="44" fill="#d3d2ca" stroke="#f8f8f5" stroke-width="3"/>
+      <circle r="31" fill="#222224" stroke="#eeede6" stroke-width="6"/>
+      <g class="hub">
+        <use xlink:href="#tooth"/>
+        <use xlink:href="#tooth" transform="rotate(60)"/>
+        <use xlink:href="#tooth" transform="rotate(120)"/>
+        <use xlink:href="#tooth" transform="rotate(180)"/>
+        <use xlink:href="#tooth" transform="rotate(240)"/>
+        <use xlink:href="#tooth" transform="rotate(300)"/>
+        <path d="M-9-40h18" stroke="var(--accent)" stroke-width="4"/>
+      </g>
+    </g>
+    <g id="roller">
+      <circle r="21" fill="#1c1c20" stroke="#888" stroke-width="2"/>
+      <circle r="14" fill="none" stroke="#aaa" stroke-dasharray="2 3" stroke-width="7"/>
+      <circle r="6" fill="url(#metal)"/>
+    </g>
+    <clipPath id="window">
+      <rect x="80" y="92" width="360" height="120" rx="60"/>
+    </clipPath>
+    <g id="phrase" stroke-width="4" stroke-linecap="round">
+      <path class="beat" d="M0-4V4M14-12V12M28-24V24M42-14V14M56-7V7M70-11V11M84-31V31M98-14V14M112-6V6"/>
+      <path class="offbeat" d="M7-7V7M21-19V19M35-30V30M49-10V10M63-5V5M77-22V22M91-23V23M105-8V8M119-3V3"/>
+    </g>
+    <g id="wave">
+      <use xlink:href="#phrase"/>
+      <use xlink:href="#phrase" transform="translate(245) scale(-1 .74)"/>
+      <use xlink:href="#phrase" transform="translate(252) scale(1 1.1)"/>
+      <use xlink:href="#phrase" transform="translate(497) scale(-1 .88)"/>
+    </g>
+    <clipPath id="played">
+      <rect class="head" x="-504" y="-40" width="504" height="80"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="480" rx="22" fill="var(--paper)"/>
+  <rect x="608" y="32" width="560" height="416" fill="url(#dots)"/>
+  <g transform="translate(56 58)">
+    <path class="brand" d="M44 38 23 2 2 38h32L23 19l-6 10" pathLength="1" stroke-dasharray="1"
+          fill="none" stroke="var(--accent)" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+    <g class="name">
+      <text x="-4" y="150" font-size="91" font-weight="700" letter-spacing="-5"
+            textLength="528" lengthAdjust="spacingAndGlyphs">Open Rewind<tspan fill="var(--accent)">.</tspan></text>
+      <text y="204" font-size="32" letter-spacing="-.6">Every change has a history.</text>
+    </g>
+    <g transform="translate(2 283)">
+      <use xlink:href="#wave" stroke="var(--ink)" opacity=".27"/>
+      <use xlink:href="#wave" stroke="var(--accent)" clip-path="url(#played)"/>
+      <path class="head" d="M0-39V39" stroke="var(--accent)" stroke-width="2"/>
+      <g class="mono" font-size="17">
+        <text y="76">00:00</text>
+        <text x="500" y="76" text-anchor="end">03:50</text>
+        <g transform="translate(250 76)" text-anchor="middle">
+          <g class="play">
+            <path d="M-38-13v14l12-7z" fill="var(--accent)"/>
+            <text x="10">PLAY</text>
+          </g>
+          <g class="rewind">
+            <path d="M-39-13v14l-11-7zM-50-13v14l-11-7z" fill="var(--accent)"/>
+            <text x="15">REWIND</text>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Cassette shell, spools, label and tape window -->
+  <g transform="translate(628 69) rotate(-8 260 166)">
+    <rect x="3" y="22" width="522" height="337" rx="24" filter="url(#shadow)" opacity=".36"/>
+    <rect y="7" width="520" height="332" rx="20" fill="var(--edge)" stroke="#171719" stroke-width="2"/>
+    <rect width="520" height="332" rx="20" fill="var(--shell)" stroke="var(--edge)" stroke-width="2"/>
+    <rect x="1" y="1" width="518" height="330" rx="19" fill="url(#bevel)" stroke="#fff" stroke-opacity=".4"/>
+    <rect x="8" y="8" width="504" height="316" rx="15" fill="none" stroke="var(--edge)" stroke-width="3"/>
+    <g opacity=".65">
+      <rect x="7" y="67" width="23" height="159" rx="4" fill="url(#grooves)"/>
+      <rect x="490" y="67" width="23" height="159" rx="4" fill="url(#grooves)"/>
+      <use xlink:href="#roller" x="44" y="289"/>
+      <use xlink:href="#roller" x="476" y="289"/>
+      <path d="M84 198 25 279Q16 305 44 309L126 324H394L476 309Q504 305 495 279L436 198"
+            fill="none" stroke="#241c19" stroke-width="4"/>
+      <path d="M31 241h458M52 253h416M62 260v38m396-38v38" stroke="var(--edge)" stroke-width="3"/>
+    </g>
+    <rect x="33" y="24" width="454" height="220" rx="16" fill="var(--label)" stroke="var(--edge)" stroke-width="2"/>
+    <rect x="49" y="40" width="40" height="38" rx="4" fill="var(--ink)"/>
+    <g text-anchor="middle" font-weight="700" font-size="29">
+      <text x="69" y="69" class="side-a" style="fill:var(--label)">A</text>
+      <text x="69" y="69" class="side-b" style="fill:var(--label)">B</text>
+    </g>
+    <text x="103" y="65" font-weight="700" font-size="23" letter-spacing="-.8">Open Rewind</text>
+    <text x="469" y="64" class="mono" font-size="16" text-anchor="end">OR–001</text>
+    <path d="M102 76H470" stroke="var(--ink)" stroke-width="2"/>
+    <path d="M34 102H486V143H34zM34 148H486V162H34zM34 167H486V173H34z" fill="var(--accent)"/>
+    <rect x="75" y="87" width="370" height="130" rx="65" fill="#111114" stroke="var(--label)" stroke-width="5"/>
+    <g clip-path="url(#window)">
+      <rect x="80" y="92" width="360" height="120" fill="#737377"/>
+      <circle cx="146" cy="152" r="108" fill="url(#spool)"/>
+      <circle cx="374" cy="152" r="84" fill="url(#spool)"/>
+      <path d="M212 111h96m-96 82h96" stroke="#fff" stroke-opacity=".36"/>
+      <path d="M220 111v11m10-11v6m10-6v6m10-6v6m10-6v11m10-11v6m10-6v6m10-6v6m10-6v11"
+            stroke="#eee" stroke-width="2"/>
+      <path d="M244 154h32" stroke="#fff" stroke-width="4" stroke-dasharray="2 4"/>
+      <use xlink:href="#reel" x="146" y="152"/>
+      <use xlink:href="#reel" x="374" y="152"/>
+      <rect x="80" y="92" width="360" height="120" fill="url(#glass)" opacity=".65"/>
+    </g>
+    <text x="48" y="224" class="mono" font-size="13">STEREO</text>
+    <text x="470" y="224" class="mono" font-size="13" text-anchor="end">TYPE I</text>
+    <path d="M72 331 89 270Q91 262 100 262H420Q429 262 431 270L448 331Z"
+          fill="var(--shell)" stroke="var(--edge)" stroke-width="3"/>
+    <path d="M76 331 94 270H426L444 331Z" fill="url(#bevel)"/>
+    <g fill="#151518" stroke="url(#metal)" stroke-width="3">
+      <circle cx="126" cy="303" r="13"/>
+      <circle cx="394" cy="303" r="13"/>
+      <rect x="176" y="286" width="22" height="16" rx="6"/>
+      <rect x="322" y="286" width="22" height="16" rx="6"/>
+    </g>
+    <rect width="520" height="332" rx="20" fill="url(#glass)" opacity=".4"/>
+    <use xlink:href="#screw" transform="translate(22 22) rotate(23)"/>
+    <use xlink:href="#screw" transform="translate(498 22) rotate(-12)"/>
+    <use xlink:href="#screw" transform="translate(22 310) rotate(-35)"/>
+    <use xlink:href="#screw" transform="translate(498 310) rotate(7)"/>
+    <use xlink:href="#screw" transform="translate(260 283) rotate(45)"/>
+  </g>
+</svg>
